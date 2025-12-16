@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=./gexport-schema.json
+database: gexport.sqlite3
+xcfs:
+  ambulance.xcf:
+    resize: 0.2591617736383883
+    default: hide
+    exports:
+      exports/ambulance-cab.webp:
+        crop: Cab
+        show:
+          - Cab
+          - Far Cab Windows
+
+      exports/ambulance-console.webp:
+        crop: Console
+        show: Console
+
+      exports/ambulance-passenger-window.webp:
+        crop: Passenger Window
+        show: Passenger Window
+
+      exports/ambulance-side-door.webp:
+        crop: Side Door
+        show:
+          group: Erase Group
+          show:
+            group: Side Door Group
+            show:
+              - group: Side Door Erase Group
+                show:
+                  - Side Door Window Mask
+                  - layer: Side Door
+                    mask: hide
+              - Side Door Window
+
+      exports/ambulance-side-door-handle.webp:
+        crop: Side Door Handle Mask
+        show:
+          group: Erase Group
+          show:
+            group: Side Door Group
+            show:
+              group: Side Door Erase Group
+              show:
+                layer: Side Door
+                mask: show
+
+      exports/ambulance-exterior.webp:
+        crop: Ambulance
+        show:
+          - group: Erase Group
+            show:
+              - Cab Mask
+              - Rear Tire Background
+              - Windscreen Mask
+              - Cut-Away
+              - Ambulance
+          - Small Passenger Window
+
+      exports/ambulance-interior-mask.webp:
+        crop: Ambulance
+        show: Interior Mask
+
+      exports/ambulance-exterior-wall.webp:
+        crop: Exterior Wall Mask
+        show:
+          - group: Erase Group
+            show:
+              - Flap Seal Cover
+              - Flap Mask
+              - Side Door Mask
+              - Ambulance
+              - Exterior Wall Mask
+
+      exports/ambulance-flap.webp:
+        crop: Flap
+        show:
+          group: Erase Group
+          show: Flap
+
+      exports/ambulance-interior.webp:
+        crop: Interior Shading
+        show:
+          - Cab Wall
+          - Floor
+          - group: Far Wall Group
+            default: show
+          - Far Wall Window Glass
+
+      exports/ambulance-interior-shading.webp:
+        crop: Interior Shading
+        show: Interior Shading
+
+      exports/ambulance-front-tire.webp:
+        crop: Front Tire
+        show:
+          group: Erase Group
+          show:
+            group: Front Tire Group
+            show: Front Tire
+
+      exports/ambulance-front-tire-forward.webp:
+        crop: { algorithm: bounding-box }
+        show:
+          group: Erase Group
+          show:
+            group: Front Tire Group
+            default: show
+
+      exports/ambulance-rear-tire.webp:
+        crop: Rear Tire
+        show:
+          group: Erase Group
+          show: Rear Tire
